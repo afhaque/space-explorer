@@ -8,9 +8,9 @@ export class GameOverScene extends Phaser.Scene {
     super({ key: 'GameOverScene' });
   }
 
-  create(data: { score: number }) {
+  create(data?: { score: number }) {
     const { width, height } = this.scale;
-    const score = data.score || 0;
+    const score = data?.score || 0;
 
     // Background stars
     this.starGraphics = this.add.graphics();

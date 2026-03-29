@@ -186,6 +186,15 @@ export class MainScene extends Phaser.Scene {
     // We handle collisions manually in update via overlap checks on containers
   }
 
+  shutdown() {
+    this.asteroidTimer?.remove();
+    this.alienTimer?.remove();
+    this.boostTimer?.remove();
+    this.planetTimer?.remove();
+    this.time.removeAllEvents();
+    this.scale.removeAllListeners('resize');
+  }
+
   // ── Player Creation ──
 
   private createPlayer(width: number, height: number) {
